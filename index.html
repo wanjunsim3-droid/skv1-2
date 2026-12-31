@@ -109,6 +109,20 @@
 @media(prefers-reduced-motion:reduce){.sv-hero *{animation:none!important;transition:none!important}.sv-stage{transform:scale(1.015)}}
 </style>
     <style id="site-guide-style">#site-guide{scroll-margin-top:90px}#site-guide h2{font-size:clamp(24px,4vw,34px);line-height:1.32;margin-bottom:12px}#site-guide p,#site-guide dd{line-height:1.7;word-break:keep-all}#site-guide dl{max-width:820px;margin:22px 0 0}#site-guide dt{font-weight:750;margin-top:18px}#site-guide dd{margin:4px 0 0}#site-guide a{color:#174cab;text-decoration:underline;text-underline-offset:3px}</style>
+    <style id="mobile-layout-fix">
+        .room-comparison-link{display:inline-block;margin-top:12px;color:#174cab;font-weight:750;text-decoration:underline;text-underline-offset:4px}
+        .room-table-help{display:none}
+        .room-search-table-wrap:focus-visible{outline:2px solid #174cab;outline-offset:3px}
+        .hamburger{border:0;background:transparent}
+        @media(max-width:768px){
+            html{overflow-x:clip}
+            .mobile-menu{right:0;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .25s,visibility .25s;overflow-y:auto}
+            .mobile-menu.active{opacity:1;visibility:visible;pointer-events:auto}
+            .room-search-table-wrap{max-width:100%;margin-inline:0}
+            .room-table-help{display:block;margin:0 0 8px;font-size:.85rem;color:#4a5465}
+        }
+        @media(prefers-reduced-motion:reduce){.mobile-menu{transition:none}}
+    </style>
 </head>
 <body>
     <noscript><img height="1" width="1" style="display:none"
@@ -126,12 +140,12 @@
                 <a href="#room-search">호실검색</a>
                 <a href="#contact" class="cta-btn-sm">분양상담</a>
             </nav>
-            <div class="hamburger">
+            <button class="hamburger" type="button" aria-label="메뉴" aria-controls="mobile-navigation" aria-expanded="false">
                 <span></span>
                 <span></span>
                 <span></span>
-            </div>
-            <div class="mobile-menu">
+            </button>
+            <div class="mobile-menu" id="mobile-navigation">
                 <nav class="mobile-nav-links">
                     <a href="#about">사업개요</a>
                     <a href="#video">홍보영상</a>
@@ -274,7 +288,7 @@
                     </li>
                 </ul>
             </div>
-            <div class="specs-image" data-aos="fade-left">
+            <div class="specs-image" data-aos="fade-up">
                 <img src="assets_optimized/img_1_6.jpg" alt="프리미엄 지식산업센터 특별 분양" loading="lazy">
             </div>
         </div>
@@ -464,7 +478,8 @@
         <div class="container">
             <div class="section-title" data-aos="fade-up">
                 <h3>호실 <strong>분양가 검색</strong></h3>
-                <p>층수와 용도를 선택하면 해당 호실의 할인 분양가를 바로 확인하실 수 있습니다.</p>
+                <p>층수와 용도를 선택하면 등록된 예시 호실의 분양가를 확인할 수 있습니다.</p>
+                <a class="room-comparison-link" href="/price/">용도별 분양가·대표 호실 비교 보기</a>
             </div>
 
             <div class="room-search-filters" data-aos="fade-up">
@@ -485,7 +500,8 @@
                 </div>
             </div>
 
-            <div class="room-search-table-wrap" data-aos="fade-up" data-aos-delay="100">
+            <p class="room-table-help" id="room-table-help">표를 좌우로 밀면 할인 분양가와 상담 버튼을 볼 수 있습니다.</p>
+            <div class="room-search-table-wrap" role="region" aria-label="호실별 분양가 표" aria-describedby="room-table-help" tabindex="0" data-aos="fade-up" data-aos-delay="100">
                 <table class="rs-table" id="rsTable">
                     <thead>
                         <tr>
@@ -630,5 +646,12 @@
 <script id="skv1-motion">
 (()=>{const scene=document.querySelector('.sv-scene'),stage=scene.querySelector('.sv-stage');const photo=stage.querySelector('.sv-image'),facade=stage.querySelector('.sv-facade');facade.src=photo.src;facade.hidden=false;const media=matchMedia('(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)');let frame=0;const set=(x,y)=>{stage.style.setProperty('--sv-x',x+'px');stage.style.setProperty('--sv-y',y+'px')};const reset=()=>{cancelAnimationFrame(frame);set(0,0)};scene.addEventListener('pointermove',e=>{if(!media.matches||e.pointerType!=='mouse')return;const b=scene.getBoundingClientRect();cancelAnimationFrame(frame);frame=requestAnimationFrame(()=>set((.5-(e.clientX-b.left)/b.width)*8,(.5-(e.clientY-b.top)/b.height)*6))},{passive:true});scene.addEventListener('pointerleave',reset);media.addEventListener('change',reset);})();
 </script>
+    <script>
+    { const b=document.querySelector('.hamburger'), m=document.getElementById('mobile-navigation');
+      const sync=()=>b.setAttribute('aria-expanded',String(m.classList.contains('active')));
+      new MutationObserver(sync).observe(m,{attributes:true,attributeFilter:['class']});
+      document.addEventListener('keydown',e=>{if(e.key==='Escape'&&m.classList.contains('active')){b.click();b.focus();}});
+    }
+    </script>
 </body>
 </html>
